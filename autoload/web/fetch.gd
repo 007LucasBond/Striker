@@ -7,7 +7,10 @@ const DISCORD_DEFAULT_API: String = "https://discord.com/api/v10/users/"
 const STRIKER_USER_AGENT: String = "DiscordBot (https://github.com/LucEvenepoel/Striker, v1.0)"
 
 var actual_dictionary = CFGMG.get_settings()
-var user_bag: Dictionary = { "UserID": "", "AvatarID": "","BannerID": ""}
+
+var user_id: String;
+var avatar_id: Variant;
+var banner_id: Variant;
 
 func _ready() -> void:
 	add_child(http)
@@ -16,8 +19,9 @@ func _ready() -> void:
 
 func fetch(UserID: String):
 	if actual_dictionary["Token"] != "":
-		user_bag["UserID"] = UserID
-		var url = DISCORD_DEFAULT_API + user_bag["UserID"]
+		user_id = UserID
+		
+		var url = DISCORD_DEFAULT_API + user_id
 		var headers = [
 			"Authorization: Bot %s" % actual_dictionary["Token"],
 			"Content-Type: application/json",
@@ -25,20 +29,20 @@ func fetch(UserID: String):
 		]
 		var err := http.request(url, headers)
 		if err != OK:
-			SignalManager.console_log.emit(tr("ERR_INIT_REQUEST_FAILED") % err)
-			SignalManager.search_finshed.emit()
+			Singleton.console_log.emit(tr("ERR_INIT_REQUEST_FAILED") % err)
+			Singleton.search_finshed.emit()
 			return
 			
 		return OK
 	else:
-		SignalManager.console_log.emit(tr("ERR_CANT_MAKE_REQUEST"))
-		SignalManager.search_finshed.emit()
+		Singleton.console_log.emit(tr("ERR_CANT_MAKE_REQUEST"))
+		Singleton.search_finshed.emit()
 		return 
 
 func finish_fetch(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 	if result != HTTPRequest.RESULT_SUCCESS:
-		SignalManager.console_log.emit(tr("ERR_NET_OR_TIMEOUT") % result)
-		SignalManager.search_finshed.emit()
+		Singleton.console_log.emit(tr("ERR_NET_OR_TIMEOUT") % result)
+		Singleton.search_finshed.emit()
 		return
 		
 	var data = body.get_string_from_utf8()
@@ -46,46 +50,56 @@ func finish_fetch(result: int, response_code: int, _headers: PackedStringArray, 
 	
 	if (data != ""):
 		if (actual_dictionary["ShowRequestRawData"]): # It returns a bool value
-			SignalManager.console_log.emit(data)
+			Singleton.console_log.emit(data)
 		
 		var info = json.parse(data)
 		if info == OK:
 			var requestdata = json.get_data()
 			if response_code == 200:
-				user_bag["AvatarID"] = requestdata.get("avatar", "")
-				user_bag["BannerID"] = requestdata.get("banner", "")
+				avatar_id = requestdata.get("avatar", "")
+				banner_id = requestdata.get("banner", "")
 				mount_urls()
 			else:
-				SignalManager.console_log.emit(tr("SERVER_HTTP_CODE_REPORT") % [requestdata])
-				SignalManager.search_finshed.emit()
+				Singleton.console_log.emit(tr("SERVER_HTTP_CODE_REPORT") % [requestdata])
+				Singleton.search_finshed.emit()
 				return
 		else:
-			SignalManager.console_log.emit(tr("ERR_PARSE_RESPONSE"))
-			SignalManager.search_finshed.emit()
+			Singleton.console_log.emit(tr("ERR_PARSE_RESPONSE"))
+			Singleton.search_finshed.emit()
 			return
 	else:
-		SignalManager.console_log.emit(tr("ERR_CANT_ACCESS_SERVER_RESPONSE"))
-		SignalManager.search_finshed.emit()
+		Singleton.console_log.emit(tr("ERR_CANT_ACCESS_SERVER_RESPONSE"))
+		Singleton.search_finshed.emit()
 		return
 
 func mount_urls() -> void:
-	if user_bag["AvatarID"] == null && user_bag["BannerID"] == null:
-		SignalManager.console_log.emit(tr("ALERT_USER_WITHOUT_AVATAR_OR_BANNER"))
-		SignalManager.search_finshed.emit()
+	if avatar_id == null && banner_id == null:
+		Singleton.console_log.emit(tr("ALERT_USER_WITHOUT_AVATAR_OR_BANNER"))
+		Singleton.search_finshed.emit()
 		return
+
+	if !(avatar_id == null):
+		var base_avatar_url = "%s/avatars/%s/%s" % [DISCORD_DEFAULT_CDN, user_id, avatar_id]
 		
-	if !(user_bag["AvatarID"] == null):
-		var base_avatar_url = "%s/avatars/%s/%s" % [DISCORD_DEFAULT_CDN, user_bag["UserID"], user_bag["AvatarID"]]
+		var is_animated: bool = avatar_id.begins_with("a_")
+		var show_static: bool = (!is_animated) || actual_dictionary["ShowStaticAvatarAndBanner"]
+		
+		if is_animated:
+			Singleton.console_show_link.emit(base_avatar_url + ".gif?size=2048", tr("UI_ANIMATED_AVATAR"))
 
-		SignalManager.console_show_link.emit(base_avatar_url + ".png?size=2048", tr("UI_STATIC_AVATAR"))
-		if (user_bag["AvatarID"].begins_with("a_")):
-			SignalManager.console_show_link.emit(base_avatar_url + ".gif?size=2048", tr("UI_ANIMATED_AVATAR"))
-			
-	if !(user_bag["BannerID"] == null):
-		var base_banner_url = "%s/banners/%s/%s" % [DISCORD_DEFAULT_CDN, user_bag["UserID"], user_bag["BannerID"]]
+		if show_static:
+			Singleton.console_show_link.emit(base_avatar_url + ".png?size=2048", tr("UI_STATIC_AVATAR"))
 
-		SignalManager.console_show_link.emit(base_banner_url + ".png?size=2048", tr("UI_STATIC_BANNER"))
-		if (user_bag["BannerID"].begins_with("a_")):
-			SignalManager.console_show_link.emit(base_banner_url + ".gif?size=2048", tr("UI_ANIMATED_BANNER"))
+	if !(banner_id == null):
+		var base_banner_url = "%s/banners/%s/%s" % [DISCORD_DEFAULT_CDN, user_id, banner_id]
 
-	SignalManager.search_finshed.emit()
+		var is_animated: bool = banner_id.begins_with("a_")
+		var show_static: bool = (!is_animated) || actual_dictionary["ShowStaticAvatarAndBanner"]
+		
+		if is_animated:
+			Singleton.console_show_link.emit(base_banner_url + ".gif?size=2048", tr("UI_ANIMATED_BANNER"))
+
+		if show_static:
+			Singleton.console_show_link.emit(base_banner_url + ".png?size=2048", tr("UI_STATIC_BANNER"))
+
+	Singleton.search_finshed.emit()

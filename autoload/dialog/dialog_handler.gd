@@ -15,3 +15,7 @@ func show_an_error(Err: String) -> void:
 	
 	err_dialog.popup_centered()
 	err_dialog.confirmed.connect(func(): err_dialog.queue_free())
+
+@warning_ignore("unused_parameter")
+func show_an_dialog(Dialog: String) -> void:
+	pass

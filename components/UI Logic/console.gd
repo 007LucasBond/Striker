@@ -3,13 +3,17 @@ extends Control
 @onready var console_screen: RichTextLabel = $ConsoleVBox/Console
 @onready var show_output_button: CheckBox = $ConsoleVBox/ConsoleButtonsHBox/OutputHBox/ShowOutputButton
 
+var actual_settings: Dictionary;  
+
 func _ready() -> void:
-	SignalManager.console_log.connect(add_message)
-	SignalManager.console_show_link.connect(add_link)
-	SignalManager.read_finshed.connect(
-	func ():
-		show_output_button.set_pressed_no_signal(FS.actual_dictionary["ShowRequestRawData"]) 
-	)
+	Singleton.console_log.connect(add_message)
+	Singleton.console_show_link.connect(add_link)
+	
+	if !CFGMG.is_initialized():
+		await Singleton.initialized
+		
+	actual_settings = CFGMG.get_settings()
+	show_output_button.set_pressed_no_signal(actual_settings["ShowRequestRawData"])
 
 func _on_show_output_button_toggled(toggled_on: bool) -> void:
 	CFGMG.save_data("ShowRequestRawData", toggled_on)

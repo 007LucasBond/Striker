@@ -7,15 +7,15 @@ func _on_confirmed() -> void:
 	var token = input.text.strip_edges()
 	
 	if (token == ""):
-		VisualErrorHandler.show_an_error(tr("ERR_EMPTY_TOKEN"))
+		DialogueHandler.show_an_error(tr("ERR_EMPTY_TOKEN"))
 		return
 	if (token.length() < 59 || token.length() > 120):
-		VisualErrorHandler.show_an_error(tr("ERR_INVALID_TOKEN_SIZE"))
+		DialogueHandler.show_an_error(tr("ERR_INVALID_TOKEN_SIZE"))
 		return
 	
 	var err = CFGMG.save_data("Token", token)
 	if err != OK:
-		VisualErrorHandler.show_an_error(tr("ERR_CANT_SAVE_THE_TOKEN"))
+		DialogueHandler.show_an_error(tr("ERR_CANT_SAVE_THE_TOKEN"))
 	
 	clean_input_line()
 

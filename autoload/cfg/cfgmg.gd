@@ -1,16 +1,22 @@
 extends Node
 
 const default_dictionary: Dictionary = { 
+	"ShowStaticAvatarAndBanner": true,
 	"ShowRequestRawData": false,
 	"Token": ""
 }
 var actual_dictionary: Dictionary = default_dictionary.duplicate()
+
+var initialized: bool = false
 
 func _ready() -> void:
 	FS.verify_integrity()
 	
 func get_settings():
 	return actual_dictionary
+	
+func is_initialized():
+	return initialized
 	
 func save_data(Ekey: String, Value: Variant):
 	if Value != null:
@@ -35,5 +41,7 @@ func validate(Dict: Variant):
 				actual_dictionary[k] = Dict[k]
 			else: 
 				return FS.repair_or_construct_file()
-				
+	
+	initialized = true
+	Singleton.initialized.emit()
 	return OK

@@ -1,10 +1,7 @@
 extends Node
 
 @warning_ignore("unused_signal")
-signal app_started
-
-@warning_ignore("unused_signal")
-signal read_finshed
+signal initialized 
 
 @warning_ignore("unused_signal")
 signal console_log
