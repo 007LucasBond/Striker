@@ -18,7 +18,7 @@ func _ready() -> void:
 		await Singleton.initialized
 	
 	actual_settings = CFGMG.get_settings()
-	animated_choice_button.set_pressed_no_signal(actual_settings["ShowStaticAvatarAndBanner"])
+	animated_choice_button.set_pressed_no_signal(actual_settings["HideStaticContent"])
 	
 	set_lang()
 
@@ -41,13 +41,13 @@ func _on_add_token_button_pressed() -> void:
 	
 func _on_doubt_button_pressed() -> void:
 	DialogHandler.show_an_alert(tr("INFO_DOUBT_BUTTON"))
-	
-func _on_animated_choice_button_toggled(toggled_on: bool) -> void:
+
+func _on_static_choice_button_toggled(toggled_on: bool) -> void:
 	match toggled_on:
 		true:
-			CFGMG.save_data("ShowStaticAvatarAndBanner", toggled_on)
+			CFGMG.save_data("HideStaticContent", toggled_on)
 		false:
-			CFGMG.save_data("ShowStaticAvatarAndBanner", toggled_on)
+			CFGMG.save_data("HideStaticContent", toggled_on)
 
 func _on_run_button_pressed() -> void:
 	var input: String = IDline.text.strip_edges()

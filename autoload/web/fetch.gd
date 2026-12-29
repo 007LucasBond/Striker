@@ -82,7 +82,7 @@ func mount_urls() -> void:
 		var base_avatar_url = "%s/avatars/%s/%s" % [DISCORD_DEFAULT_CDN, user_id, avatar_id]
 		
 		var is_animated: bool = avatar_id.begins_with("a_")
-		var show_static: bool = (!is_animated) || actual_dictionary["ShowStaticAvatarAndBanner"]
+		var show_static: bool = (!is_animated) || (!actual_dictionary["HideStaticContent"])
 		
 		if is_animated:
 			Singleton.console_show_link.emit(base_avatar_url + ".gif?size=2048", tr("UI_ANIMATED_AVATAR"))
@@ -94,7 +94,7 @@ func mount_urls() -> void:
 		var base_banner_url = "%s/banners/%s/%s" % [DISCORD_DEFAULT_CDN, user_id, banner_id]
 
 		var is_animated: bool = banner_id.begins_with("a_")
-		var show_static: bool = (!is_animated) || actual_dictionary["ShowStaticAvatarAndBanner"]
+		var show_static: bool = (!is_animated) || (!actual_dictionary["HideStaticContent"])
 		
 		if is_animated:
 			Singleton.console_show_link.emit(base_banner_url + ".gif?size=2048", tr("UI_ANIMATED_BANNER"))

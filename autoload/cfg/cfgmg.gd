@@ -1,7 +1,7 @@
 extends Node
 
 const default_dictionary: Dictionary = { 
-	"ShowStaticAvatarAndBanner": true,
+	"HideStaticContent": false,
 	"ShowRequestRawData": false,
 	"Token": ""
 }
