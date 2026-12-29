@@ -1,21 +1,17 @@
 extends Node
 
-func show_an_error(Err: String) -> void:
-	var err_dialog = AcceptDialog.new()
-	var err_label = Label.new()
+func show_an_alert(AlertMsg: String) -> void:
+	var alert_dialog = AcceptDialog.new()
+	var alert_label = Label.new()
 	
-	err_label.text = Err
-	err_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	err_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	alert_label.text = AlertMsg
+	alert_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	alert_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	
-	err_dialog.title = tr("UI_ALERT")
-	err_dialog.add_child(err_label)
+	alert_dialog.title = tr("UI_ALERT")
+	alert_dialog.add_child(alert_label)
 	
-	get_tree().root.add_child(err_dialog)
+	get_tree().root.add_child(alert_dialog)
 	
-	err_dialog.popup_centered()
-	err_dialog.confirmed.connect(func(): err_dialog.queue_free())
-
-@warning_ignore("unused_parameter")
-func show_an_dialog(Dialog: String) -> void:
-	pass
+	alert_dialog.popup_centered()
+	alert_dialog.confirmed.connect(func(): alert_dialog.queue_free())

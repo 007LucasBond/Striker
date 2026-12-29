@@ -39,6 +39,9 @@ func _on_open_main_folder_button_pressed() -> void:
 func _on_add_token_button_pressed() -> void:
 	token_insert_popup.visible = true
 	
+func _on_doubt_button_pressed() -> void:
+	DialogHandler.show_an_alert(tr("INFO_DOUBT_BUTTON"))
+	
 func _on_animated_choice_button_toggled(toggled_on: bool) -> void:
 	match toggled_on:
 		true:
@@ -58,8 +61,8 @@ func _on_run_button_pressed() -> void:
 			run_button.disabled = true
 			Fetch.fetch(processed_input)
 		else:
-			DialogueHandler.show_an_error(tr("ERR_INVALID_INPUT"))
+			DialogHandler.show_an_alert(tr("ERR_INVALID_INPUT"))
 	else:
-		DialogueHandler.show_an_error(tr("ERR_EMPTY_ID"))
+		DialogHandler.show_an_alert(tr("ERR_EMPTY_ID"))
 
 	clean_input()

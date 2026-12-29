@@ -28,7 +28,7 @@ config/icon="uid://pqwnchm4r3wc"
 [autoload]
 
 Singleton="*uid://b7fy5tyg7nfl"
-DialogueHandler="*uid://d0f71wbakn0ep"
+DialogHandler="*uid://d0f71wbakn0ep"
 CFGMG="*uid://ceglk0kjl64uh"
 FS="*uid://43pbclacl33o"
 Fetch="*uid://bxmfwb4mfenor"
@@ -50,7 +50,7 @@ project/assembly_name="Striker"
 [internationalization]
 
 locale/translation_remaps={}
-locale/translations=PackedStringArray("res://translation/translations.en.translation", "res://translation/translations.pt.translation")
+locale/translations=PackedStringArray("res://translation/sys-translations.en.translation", "res://translation/sys-translations.pt.translation", "res://translation/ui-translations.en.translation", "res://translation/ui-translations.pt.translation")
 
 [rendering]
 

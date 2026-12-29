@@ -153,6 +153,7 @@ grow_vertical = 1
 [node name="InsertTokenPopup" parent="." unique_id=1501666119 instance=ExtResource("9_kpf3g")]
 visible = false
 
+[connection signal="pressed" from="Control/MarginContainer/VBoxContainer/IDArea/ROW2/VBoxContainer/DoubtButton" to="." method="_on_doubt_button_pressed"]
 [connection signal="toggled" from="Control/MarginContainer/VBoxContainer/IDArea/ROW2/VBoxContainer/AnimatedChoiceButton" to="." method="_on_animated_choice_button_toggled"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/IDArea/ROW2/RunButton" to="." method="_on_run_button_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/SettingsArea/AddTokenButton" to="." method="_on_add_token_button_pressed"]
